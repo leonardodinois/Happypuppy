@@ -66,7 +66,7 @@ class Level:
                     bath.rect.centerx = random.randint(40, WIN_WIDTH - 40)
 
             if self.score >= 10:
-                self.show_result_screen("WIN", C_GREEN)
+                self.show_result_screen("YOU WIN !!!", C_GREEN)
 
             if self.baths_hit >= 5:
                 self.show_result_screen("GAME OVER", C_RED)
@@ -121,9 +121,9 @@ class Level:
             self.window.blit(source=self.surf, dest=self.rect)
 
             # Desenha as mensagens na tela limpa
-            self.draw_text(50, title, text_color, (WIN_WIDTH // 2 - 140, 100))
-            self.draw_text(22, "Pressione ENTER para jogar de novo", (255, 255, 255), (WIN_WIDTH // 2 - 200, 180))
-            self.draw_text(18, "Pressione ESC para sair", (255, 255, 255), (WIN_WIDTH // 2 - 110, 220))
+            self.draw_text(50, title, text_color, (WIN_WIDTH // 2 - 160, 100))
+            self.draw_text(20, "Press ENTER to play again", (255, 255, 255), (155, 180))
+            self.draw_text(16, "Press ESC to exit", (200, 200, 200), (215, 225))
             pygame.display.flip()
             clock.tick(60)
 
