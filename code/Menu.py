@@ -1,16 +1,14 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-from tkinter.font import Font
 
 import pygame.image
+
 
 class Menu:
     def __init__(self, window):
         self.window = window
         self.surf = pygame.image.load("./assets/MenuBg.png").convert_alpha()
         self.rect = self.surf.get_rect(left=0, top=0)
-
-
 
     def run(self, ):
 
@@ -26,9 +24,6 @@ class Menu:
                     quit()
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_1 or event.key == pygame.K_KP1:
-                     return 1
+                        return 1
                     if event.key == pygame.K_2 or event.key == pygame.K_KP2:
-                     return 2
-
-
-
+                        return 2

@@ -4,12 +4,13 @@ import random
 import sys
 
 import pygame
-from pygame import Surface, event
+from pygame import Surface
 
 from code.Bath import Bath
-from code.Const import WIN_WIDTH, C_WHITE, C_GREEN, C_RED, C_ORANGE
-from code.Snacks import Snacks
+from code.Const import WIN_WIDTH, C_GREEN, C_RED, C_ORANGE
 from code.Player import Player
+from code.Snacks import Snacks
+
 
 class Level:
     def __init__(self, window: Surface):
@@ -18,7 +19,7 @@ class Level:
         self.rect = self.surf.get_rect(left=0, top=0)
         self.player = Player()
         # VARIÁVEIS DE CONTROLE DO JOGO
-        self.score= 0
+        self.score = 0
         self.baths_hit = 0
         # Listas de objetos caindo
         self.snacks_list = []
@@ -38,7 +39,6 @@ class Level:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
-
 
             # 1. MOVIMENTAÇÃO DO JOGADOR
             self.player.move()
@@ -79,8 +79,8 @@ class Level:
             for bath in self.baths_list:
                 self.window.blit(source=bath.surf, dest=bath.rect)
 
-            self.draw_text(20,f"Snacks: {self.score}/10", C_ORANGE, (20,20))
-            self.draw_text(20,f"Baths: {self.baths_hit}/5", C_RED, (20,60))
+            self.draw_text(20, f"Snacks: {self.score}/10", C_ORANGE, (20, 20))
+            self.draw_text(20, f"Baths: {self.baths_hit}/5", C_RED, (20, 60))
 
             self.draw_text(18, "WIN: 10 snacks", C_GREEN, (WIN_WIDTH - 240, 20))
             self.draw_text(18, "GAME OVER: 5 baths", C_RED, (WIN_WIDTH - 240, 50))
@@ -101,7 +101,7 @@ class Level:
         text_surf = text_font.render(text, True, text_color).convert_alpha()
         self.window.blit(source=text_surf, dest=text_pos)
 
-    def show_result_screen(self, title:str, text_color:tuple):
+    def show_result_screen(self, title: str, text_color: tuple):
         clock = pygame.time.Clock()
         while True:
             for event in pygame.event.get():
@@ -111,8 +111,8 @@ class Level:
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_RETURN:
-                        self.score=0
-                        self.baths_hit=0
+                        self.score = 0
+                        self.baths_hit = 0
                         return
                     if event.key == pygame.K_ESCAPE:
                         pygame.quit()
@@ -126,4 +126,3 @@ class Level:
             self.draw_text(16, "Press ESC to exit", (200, 200, 200), (215, 225))
             pygame.display.flip()
             clock.tick(60)
-

@@ -18,7 +18,7 @@ class Snacks:
         self.rect.top = random.randint(-400, - 50)
 
     def move(self):
-        self.rect.centery += random.randint(2,4)
+        self.rect.centery += random.randint(2, 4)
         if self.rect.top > WIN_HEIGHT:
             self.rect.top = random.randint(-300, - 50)
             self.rect.centerx = random.randint(50, WIN_WIDTH - 50)

@@ -19,4 +19,3 @@ class Player:
         if pressed_keys[pygame.K_RIGHT] or pressed_keys[pygame.K_d] and self.rect.right < WIN_WIDTH:
             self.rect.centerx += 5
         pass
-
